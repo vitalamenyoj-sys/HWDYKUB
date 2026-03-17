@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bestie Quiz 💖</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #ffe4ec;
+      padding: 30px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 300px;
+      margin: auto;
+    }
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: hotpink;
+      color: white;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>💖 Bestie Quiz 💖</h2>
+  <p id="question"></p>
+  <div id="answers"></div>
+  <p id="result"></p>
+</div>
+
+<script>
+const quiz = [
+  {q:"My favorite food?", a:["Pizza","Rice","Jollof"], correct:"Jollof"},
+  {q:"My favorite color?", a:["Black","Blue","Pink"], correct:"Black"},
+  {q:"What I love doing?", a:["Sleeping","Movies","Gaming"], correct:"Movies"}
+];
+
+let i = 0, score = 0;
+
+function loadQ(){
+  if(i >= quiz.length){
+    document.getElementById("question").innerText = "";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("result").innerText =
+      "Score: " + score + "/" + quiz.length +
+      (score === quiz.length ? " 💕 Real bestie!" : " 😅 Fake bestie!");
+    return;
+  }
+
+  document.getElementById("question").innerText = quiz[i].q;
+  let ans = "";
+  quiz[i].a.forEach(opt=>{
+    ans += `<button onclick="check('${opt}')">${opt}</button>`;
+  });
+  document.getElementById("answers").innerHTML = ans;
+}
+
+function check(opt){
+  if(opt === quiz[i].correct) score++;
+  i++;
+  loadQ();
+}
+
+loadQ();
+</script>
+
+</body>
+</html>
